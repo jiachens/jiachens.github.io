@@ -2,12 +2,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     const navToggle = document.getElementById('navbar-toggle');
     const navMenu = document.getElementById('nav-menu');
-    
+
     if (navToggle && navMenu) {
         navToggle.addEventListener('click', function() {
             navMenu.classList.toggle('active');
         });
-        
+
         // Close mobile menu when clicking on a link
         const navLinks = document.querySelectorAll('.nav-link');
         navLinks.forEach(link => {
@@ -15,10 +15,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 navMenu.classList.remove('active');
             });
         });
-        
+
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(event) {
-            const isClickInsideNav = navToggle.contains(event.target) || navMenu.contains(event.target);
+            const isClickInsideNav = navToggle.contains(event.target) || 
+                navMenu.contains(event.target);
             if (!isClickInsideNav && navMenu.classList.contains('active')) {
                 navMenu.classList.remove('active');
             }
@@ -29,24 +30,24 @@ document.addEventListener('DOMContentLoaded', function() {
 // Smooth scrolling for anchor links
 document.addEventListener('DOMContentLoaded', function() {
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    
+
     anchorLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-            
+
             // Only handle internal anchor links
             if (href === '#' || href.length === 1) return;
-            
+
             const targetId = href.substring(1);
             const targetElement = document.getElementById(targetId);
-            
+
             if (targetElement) {
                 e.preventDefault();
-                
+
                 // Calculate offset for fixed navbar
                 const navbarHeight = document.querySelector('.navbar').offsetHeight;
                 const targetPosition = targetElement.offsetTop - navbarHeight - 20;
-                
+
                 window.scrollTo({
                     top: targetPosition,
                     behavior: 'smooth'
@@ -60,20 +61,20 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('DOMContentLoaded', function() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
-    
+
     function updateActiveNav() {
         let current = '';
         const scrollPos = window.scrollY + 100; // Offset for navbar
-        
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.offsetHeight;
-            
+
             if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
-        
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
@@ -81,10 +82,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    
+
     // Throttle scroll event for better performance
     let ticking = false;
-    
+
     function requestTick() {
         if (!ticking) {
             requestAnimationFrame(updateActiveNav);
@@ -92,9 +93,9 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(() => { ticking = false; }, 100);
         }
     }
-    
+
     window.addEventListener('scroll', requestTick);
-    
+
     // Initial call
     updateActiveNav();
 });
@@ -105,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
-    
+
     const observer = new IntersectionObserver(function(entries) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -114,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }, observerOptions);
-    
+
     // Observe publication items and news items
     const animatedElements = document.querySelectorAll('.publication-item, .news-item');
     animatedElements.forEach(el => {
@@ -128,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // External links open in new tab
 document.addEventListener('DOMContentLoaded', function() {
     const externalLinks = document.querySelectorAll('a[href^="http"], a[href^="https"]');
-    
+
     externalLinks.forEach(link => {
         if (!link.hostname || link.hostname !== window.location.hostname) {
             link.setAttribute('target', '_blank');
@@ -175,12 +176,12 @@ function showToast(message) {
         opacity: 0;
         transition: opacity 0.3s ease;
     `;
-    
+
     document.body.appendChild(toast);
-    
+
     // Fade in
     setTimeout(() => { toast.style.opacity = '1'; }, 100);
-    
+
     // Fade out and remove
     setTimeout(() => {
         toast.style.opacity = '0';
@@ -207,7 +208,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         });
-        
         // Observe all images with data-src attribute
         const lazyImages = document.querySelectorAll('img[data-src]');
         lazyImages.forEach(img => imageObserver.observe(img));
