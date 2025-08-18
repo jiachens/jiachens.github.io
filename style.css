@@ -92,6 +92,15 @@ body {
     margin-bottom: 30px;
 }
 
+/* Style the avatar within the profile-image container */
+.profile-image img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ddd;
+}
+
 .profile-placeholder {
     width: 150px;
     height: 150px;
